@@ -46,7 +46,7 @@ export const LayoutHeader = () => {
           </button>
         </div>
         <h1 className="logo">
-          <a href="/"></a>
+          <a href="/">Hexmap</a>
         </h1>
 
         <div className="right">

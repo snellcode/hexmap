@@ -102,7 +102,7 @@ const getHexFillMap = ({ color, x, y, gridSize, map, pointyTop = false }) => {
   if (Colors[color]) {
     fill = Colors[color];
   } else {
-    fill = "red";
+    fill = "#333";
   }
   // highlight the center element
   if (x === Math.floor(cols / 2) && y === Math.floor(rows / 2)) {
