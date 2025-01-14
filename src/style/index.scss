@@ -1,0 +1,12 @@
+@import "variables";
+@import "core";
+@import "loading";
+@import "layout";
+@import "game";
+
+// hide some things for now
+
+.layout-footer > span,
+.layout-header .svg-inline--fa {
+  display: none;
+}
