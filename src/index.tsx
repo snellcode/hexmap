@@ -10,5 +10,5 @@ createRoot(document.getElementById("root")!).render(
     <BrowserRouter>
       <LayoutApp />
     </BrowserRouter>
-  </StrictMode>,
+  </StrictMode>
 );

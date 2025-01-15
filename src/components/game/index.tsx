@@ -94,6 +94,11 @@ export const Game = () => {
     setPointyTop(!pointyTop);
   };
 
+  const onClickCameraCenter = () => {
+    const center = Math.floor(map.length / 2);
+    setCamera({ x: center, y: center });
+  };
+
   // init the map data and set camera to center
   useEffect(() => {
     (async () => {
@@ -123,7 +128,7 @@ export const Game = () => {
             const cr = entry.contentRect;
             setSize([cr.width, cr.height]);
           }
-        }, 100),
+        }, 100)
       );
       ro.observe(el);
       return () => {
@@ -180,7 +185,7 @@ export const Game = () => {
                       pointyTop,
                     }}
                   />
-                )),
+                ))
               )}
             </g>
           </svg>
@@ -194,7 +199,12 @@ export const Game = () => {
           <div>Cols: {cols}</div>
           <div>Rows: {rows}</div>
           <div>Map Size: {map.length}</div>
-          <div>Camera: {JSON.stringify(camera)}</div>
+          <div>
+            Camera: {JSON.stringify(camera)}{" "}
+            <button type="button" onClick={onClickCameraCenter}>
+              center
+            </button>{" "}
+          </div>
           <div>Tile Size: {tileSize}</div>
         </div>
         <div className="zoom">
