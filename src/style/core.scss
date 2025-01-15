@@ -21,12 +21,12 @@ body {
 }
 
 a {
-  color: red;
+  color: hotpink;
   text-decoration: none;
   cursor: pointer;
   &:focus,
   &:hover {
-    color: red;
+    color: hotpink;
   }
 }
 
