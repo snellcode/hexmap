@@ -10,8 +10,15 @@
     margin: 4rem auto;
   }
 
-  > main {
+  &.hide-menu > main {
+    width: 100%;
+  }
+
+  &:not(.hide-menu) > main {
     width: calc(100% - 300px);
+  }
+
+  > main {
     background: grey;
 
     .game-grid {
@@ -27,8 +34,17 @@
     }
   }
 
-  > aside {
+  &.hide-menu > aside {
+    width: 0px;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  &:not(.hide-menu) > aside {
     width: 300px;
+  }
+
+  > aside {
     background: lightyellow;
     padding: 1rem;
   }

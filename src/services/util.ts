@@ -10,4 +10,10 @@ _.mixin({
       setTimeout(() => requestAnimationFrame(resolve), ms);
     });
   },
+  isEven(num) {
+    return Number(num) % 2 === 0;
+  },
+  isOdd(num) {
+    return !_.isEven(num);
+  },
 });

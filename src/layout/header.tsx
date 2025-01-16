@@ -11,7 +11,10 @@ export const LayoutHeader = () => {
     setShowMenu(!showMenu);
   };
   const onClickSettings = () => {
-    setShowSettings(!showSettings);
+    // if you want to show the default settings menu
+    // setShowSettings(!showSettings);
+    const element = document.querySelectorAll(".game")[0];
+    element.classList.toggle("hide-menu");
   };
 
   // close menu / settings when clicking outside
