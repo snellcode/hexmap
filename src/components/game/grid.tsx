@@ -42,7 +42,7 @@ export const GameGrid = (props) => {
                   tileData: _.get(tilesData, `[${gridY}][${gridX}]`),
                 }}
               />
-            )),
+            ))
           )}
         </g>
       </svg>

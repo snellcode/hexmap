@@ -179,7 +179,7 @@ export const Game = () => {
             tileSize,
             isEvenStart: _isEvenStart,
             pointyTop,
-          }),
+          })
         );
       });
     });
@@ -189,40 +189,6 @@ export const Game = () => {
   return (
     <div className={`game ${isFixed ? "fixed" : ""}`}>
       <main>
-<<<<<<< HEAD
-        <div className="svg-grid">
-          <svg
-            className="svg-root"
-            viewBox={`0, 0, ${displaySizeX}, ${displaySizeY}`}
-          >
-            <g
-              style={{
-                transform: `translate(${offsetX}px, ${offsetY}px)`,
-              }}
-              className="svg-frame"
-            >
-              {_.range(displayRows).map((gridY, iY) =>
-                _.range(displayCols).map((gridX, iX) => (
-                  <GameTile
-                    key={`${iY}:${iX}`}
-                    {...{
-                      gridX,
-                      gridY,
-                      gridSize,
-                      tileSize,
-                      tileSizeFactor,
-                      camera,
-                      setCamera,
-                      map,
-                      pointyTop,
-                    }}
-                  />
-                ))
-              )}
-            </g>
-          </svg>
-        </div>
-=======
         <GameGrid
           {...{
             map,
@@ -235,40 +201,8 @@ export const Game = () => {
             tilesData,
           }}
         />
->>>>>>> bc9e2b0 (rebuild math wip)
       </main>
       <aside>
-<<<<<<< HEAD
-        <div className="info">
-          <div>Width: {sizeX}px</div>
-          <div>Height: {sizeY}px</div>
-          <div>Cols: {cols}</div>
-          <div>Rows: {rows}</div>
-          <div>Map Size: {map.length}</div>
-          <div>
-            Camera: {JSON.stringify(camera)}{" "}
-            <button type="button" onClick={onClickCameraCenter}>
-              center
-            </button>{" "}
-          </div>
-          <div>Tile Size: {tileSize}</div>
-        </div>
-        <div className="zoom">
-          <span>Zoom:</span>
-          <button type="button" onClick={onClickZoomOut}>
-            -
-          </button>
-          <button type="button" onClick={onClickZoomIn}>
-            +
-          </button>
-        </div>
-        <div className="rotation">
-          <span>Rotation:</span>
-          <button type="button" onClick={onClickToggleRotation}>
-            toggle
-          </button>
-        </div>
-=======
         <GameControls
           {...{
             map,
@@ -282,7 +216,6 @@ export const Game = () => {
             gridSize,
           }}
         />
->>>>>>> bc9e2b0 (rebuild math wip)
       </aside>
     </div>
   );
