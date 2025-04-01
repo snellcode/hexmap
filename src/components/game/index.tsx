@@ -18,7 +18,6 @@ export const Game = () => {
   const [gridSize, setGridSize] = useState([0, 0]);
   const [viewBoxSizeX, viewBoxSizeY] = viewBoxSize;
   const [gridSizeX, gridSizeY] = gridSize;
-  const tileSizeFactor = 5 as any;
   const fitFactorWide = 1.9;
   const fitFactorNarrow = 1.7;
   const fitFactorX = pointyTop ? fitFactorWide : fitFactorNarrow;
@@ -40,11 +39,6 @@ export const Game = () => {
 
   const getViewBoxOffsetY = () => {
     return radius * -1;
-  };
-
-  const onClickCameraCenter = () => {
-    const center = Math.floor(map.length / 2);
-    setCamera({ x: center, y: center });
   };
 
   // init the map data and set camera to center
@@ -125,11 +119,10 @@ export const Game = () => {
 
     // preview first cell to see if it's even or odd
     // this can change how the map coordinate geometry works
-    _.range(1).map((gridY, iY) => {
-      _.range(1).map((gridX, iX) => {
+    _.range(1).map((gridY) => {
+      _.range(1).map((gridX) => {
         const [checkX] = getTileMapCoords({
           camera,
-          map,
           gridSize,
           gridX,
           gridY,
@@ -138,8 +131,8 @@ export const Game = () => {
       });
     });
 
-    _.range(gridSizeY).map((gridY, iY) => {
-      _.range(gridSizeX).map((gridX, iX) => {
+    _.range(gridSizeY).map((gridY) => {
+      _.range(gridSizeX).map((gridX) => {
         _.set(
           _tileData,
           `[${gridY}][${gridX}]`,
@@ -150,7 +143,6 @@ export const Game = () => {
             radius,
             gridX,
             gridY,
-            tileSize,
             isEvenStart: _isEvenStart,
             pointyTop,
           })
@@ -165,13 +157,10 @@ export const Game = () => {
       <main>
         <GameGrid
           {...{
-            map,
             setCamera,
             viewBoxSize,
             viewBoxOffset,
             gridSize,
-            tileSize,
-            pointyTop,
             tilesData,
           }}
         />

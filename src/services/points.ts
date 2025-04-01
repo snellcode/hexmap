@@ -5,7 +5,6 @@ export const getHexPoints = ({
   radius,
   gridX,
   gridY,
-  tileSize,
   camera,
   isEvenStart,
   pointyTop = false,

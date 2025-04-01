@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import _ from "lodash";
+import { Minimap } from "./minimap";
 
 export const GameControls = (props) => {
   const {
@@ -35,9 +34,14 @@ export const GameControls = (props) => {
     setCamera({ x: center, y: center });
   };
 
+  if (!map.length) {
+    return <></>;
+  }
+
   return (
     <div>
       <div className="info">
+        <Minimap {...{ map }} />
         <div>Width: {viewBoxSizeX}px</div>
         <div>Height: {viewBoxSizeY}px</div>
         <div>Cols: {gridSizeX}</div>

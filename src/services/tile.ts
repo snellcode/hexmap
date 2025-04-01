@@ -1,7 +1,7 @@
 import _ from "lodash";
 import { getHexPoints } from "./points";
 
-enum Colors {
+export enum Colors {
   DeepWater = "#003eb2",
   Water = "#356dc6",
   Sand = "#c2b280",
@@ -14,17 +14,17 @@ enum Colors {
   Snow = "#ffffff",
 }
 
-const getMapX = ({ camera, map, gridX, gridSizeX }) => {
+const getMapX = ({ camera, gridX, gridSizeX }) => {
   const center = Math.floor(gridSizeX / 2);
   return gridX + camera.x - center;
 };
 
-const getMapY = ({ camera, map, gridY, gridSizeY }) => {
+const getMapY = ({ camera, gridY, gridSizeY }) => {
   const center = Math.floor(gridSizeY / 2);
   return gridY + camera.y - center;
 };
 
-const getTileHeightColor = ({ height }) => {
+export const getTileHeightColor = (height) => {
   if (height < 0.39) {
     return "DeepWater";
   }
@@ -60,52 +60,51 @@ const getTileHeightColor = ({ height }) => {
 };
 
 // basic alternating colors and center point as a base fill
-const getHexFillBasic = ({
-  gridX,
-  gridY,
-  gridSize,
-  map,
-  pointyTop = false,
-}) => {
-  const [gridSizeX, gridSizeY] = gridSize;
-  let fill = "lightgrey";
-  // alternating pattern
-  if (pointyTop) {
-    if (
-      (gridY % 2 === 0 && gridX % 2 === 0) ||
-      (gridY % 2 !== 0 && gridX % 2 === 0)
-    ) {
-      fill = "lightblue";
-    }
-    if (
-      (gridY % 2 !== 0 && gridX % 2 !== 0) ||
-      (gridY % 2 === 0 && gridX % 2 !== 0)
-    ) {
-      fill = "pink";
-    }
-  } else {
-    if (gridY % 2 === 0) {
-      fill = "lightblue";
-    } else {
-      fill = "pink";
-    }
-  }
+// const getHexFillBasic = ({
+//   gridX,
+//   gridY,
+//   gridSize,
+//   pointyTop = false,
+// }) => {
+//   const [gridSizeX, gridSizeY] = gridSize;
+//   let fill = "lightgrey";
+//   // alternating pattern
+//   if (pointyTop) {
+//     if (
+//       (gridY % 2 === 0 && gridX % 2 === 0) ||
+//       (gridY % 2 !== 0 && gridX % 2 === 0)
+//     ) {
+//       fill = "lightblue";
+//     }
+//     if (
+//       (gridY % 2 !== 0 && gridX % 2 !== 0) ||
+//       (gridY % 2 === 0 && gridX % 2 !== 0)
+//     ) {
+//       fill = "pink";
+//     }
+//   } else {
+//     if (gridY % 2 === 0) {
+//       fill = "lightblue";
+//     } else {
+//       fill = "pink";
+//     }
+//   }
 
-  // highlight the center element
-  if (
-    gridX === Math.floor(gridSizeX / 2) &&
-    gridY === Math.floor(gridSizeY / 2)
-  ) {
-    fill = "lightgreen";
-  }
+//   // highlight the center element
+//   if (
+//     gridX === Math.floor(gridSizeX / 2) &&
+//     gridY === Math.floor(gridSizeY / 2)
+//   ) {
+//     fill = "lightgreen";
+//   }
 
-  return fill;
-};
+//   return fill;
+// };
 
 const getMapHeight = ({ camera, map, gridX, gridY, gridSize }) => {
   const [gridSizeX, gridSizeY] = gridSize;
-  const mapX = getMapX({ camera, map, gridX, gridSizeX });
-  const mapY = getMapY({ camera, map, gridY, gridSizeY });
+  const mapX = getMapX({ camera, gridX, gridSizeX });
+  const mapY = getMapY({ camera, gridY, gridSizeY });
   return _.get(map, `[${mapY}][${mapX}]`);
 };
 
@@ -114,7 +113,7 @@ const getHexFillMap = ({ gridSize, gridX, gridY, map, camera }) => {
   // const height = map[]
   // const height = _.get(map, `[${mapY}][${mapX}]`);
   const height = getMapHeight({ camera, map, gridX, gridY, gridSize });
-  const color = getTileHeightColor({ height });
+  const color = getTileHeightColor(height);
   let fill;
   if (Colors[color]) {
     fill = Colors[color];
@@ -138,29 +137,28 @@ export const getTileData = ({
   radius,
   gridX,
   gridY,
-  tileSize,
   isEvenStart,
   pointyTop = false,
 }) => {
   const [gridSizeX, gridSizeY] = gridSize;
-  const mapX = getMapX({ camera, map, gridX, gridSizeX });
-  const mapY = getMapY({ camera, map, gridY, gridSizeY });
+  const mapX = getMapX({ camera, gridX, gridSizeX });
+  const mapY = getMapY({ camera, gridY, gridSizeY });
   const points = getHexPoints({
     radius,
     gridX,
     gridY,
-    tileSize,
     camera,
     isEvenStart,
     pointyTop,
   });
+
   const fill = getHexFillMap({ gridX, gridY, gridSize, map, camera });
   return { points, mapX, mapY, fill };
 };
 
-export const getTileMapCoords = ({ camera, map, gridSize, gridX, gridY }) => {
+export const getTileMapCoords = ({ camera, gridSize, gridX, gridY }) => {
   const [gridSizeX, gridSizeY] = gridSize;
-  const mapX = getMapX({ camera, map, gridX, gridSizeX });
-  const mapY = getMapY({ camera, map, gridY, gridSizeY });
+  const mapX = getMapX({ camera, gridX, gridSizeX });
+  const mapY = getMapY({ camera, gridY, gridSizeY });
   return [mapX, mapY];
 };

@@ -1,19 +1,13 @@
-import { useEffect } from "react";
 import _ from "lodash";
 import { GameTile } from "./tile";
 
-export const GameGrid = (props) => {
-  const {
-    map,
-    setCamera,
-    viewBoxSize,
-    viewBoxOffset,
-    gridSize,
-    tileSize,
-    radius,
-    tilesData,
-    pointyTop = false,
-  } = props;
+export const GameGrid = ({
+  setCamera,
+  viewBoxSize,
+  viewBoxOffset,
+  gridSize,
+  tilesData,
+}) => {
   const [viewBoxSizeX, viewBoxSizeY] = viewBoxSize;
   const [viewBoxOffsetX, viewBoxOffsetY] = viewBoxOffset;
   const [gridSizeX, gridSizeY] = gridSize;
@@ -34,11 +28,7 @@ export const GameGrid = (props) => {
               <GameTile
                 key={`${iY}:${iX}`}
                 {...{
-                  radius,
-                  gridX,
-                  gridY,
                   setCamera,
-                  pointyTop,
                   tileData: _.get(tilesData, `[${gridY}][${gridX}]`),
                 }}
               />
