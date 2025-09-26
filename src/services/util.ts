@@ -42,11 +42,18 @@ _.mixin({
   extractCenter(input, size) {
     const height = input.length;
     const width = input[0].length;
+    // cannot center a smaller image than size
+    if (width < size) {
+      return input;
+    }
     const startY = Math.floor((height - size) / 2);
     const startX = Math.floor((width - size) / 2);
     const center = [];
     for (let y = 0; y < size; y++) {
-      const row = input[startY + y].slice(startX, startX + size);
+      const row = _.get(input, `[${startY + y}]`, []).slice(
+        startX,
+        startX + size
+      );
       center.push(row);
     }
     return center;

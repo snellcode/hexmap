@@ -11,6 +11,13 @@ export const GameGrid = ({
   const [viewBoxSizeX, viewBoxSizeY] = viewBoxSize;
   const [viewBoxOffsetX, viewBoxOffsetY] = viewBoxOffset;
   const [gridSizeX, gridSizeY] = gridSize;
+  const view = {
+    // x: camera.x,
+    // y: camera.y,
+    width: gridSizeX,
+    height: gridSizeY,
+  };
+
   return (
     <div className="game-grid">
       <svg
@@ -23,8 +30,8 @@ export const GameGrid = ({
           }}
           className="svg-frame"
         >
-          {_.range(gridSizeY).map((gridY, iY) =>
-            _.range(gridSizeX).map((gridX, iX) => (
+          {_.range(view.height).map((gridY, iY) =>
+            _.range(view.width).map((gridX, iX) => (
               <GameTile
                 key={`${iY}:${iX}`}
                 {...{

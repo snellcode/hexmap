@@ -8,7 +8,7 @@ import { GameControls } from "./controls";
 export const Game = () => {
   // isFixed: a fixed 800 x 600 centered grid for testing offsets
   const isFixed = false;
-  const mapFile = "/game-test-island.csv";
+  const mapFile = "/game-test-500.csv";
   const [tileSize, setTileSize] = useState(1);
   const [pointyTop, setPointyTop] = useState(false);
   const [map, setMap] = useState([]);
@@ -18,6 +18,12 @@ export const Game = () => {
   const [gridSize, setGridSize] = useState([0, 0]);
   const [viewBoxSizeX, viewBoxSizeY] = viewBoxSize;
   const [gridSizeX, gridSizeY] = gridSize;
+  const view = {
+    // x: camera.x,
+    // y: camera.y,
+    width: gridSizeX,
+    height: gridSizeY,
+  };
   const fitFactorWide = 1.9;
   const fitFactorNarrow = 1.7;
   const fitFactorX = pointyTop ? fitFactorWide : fitFactorNarrow;
@@ -78,25 +84,27 @@ export const Game = () => {
 
   // re size the grid if the screen size changes
   useEffect(() => {
-    // (async () => {
-    // await _.timeout(100);
-    if (_.get(map, "length")) {
-      const el = document.querySelectorAll(".game-grid")[0];
-      setViewBoxSize([el.clientWidth, el.clientHeight]);
-      const ro = new ResizeObserver(
-        _.debounce((entries) => {
-          for (const entry of entries) {
-            const cr = entry.contentRect;
-            setViewBoxSize([cr.width, cr.height]);
-          }
-        }, 100)
-      );
-      ro.observe(el);
-      return () => {
-        ro.unobserve(el);
-      };
+    if (!_.get(map, "length")) {
+      return;
     }
-  }, [map]);
+    const el = document.querySelectorAll(".game-grid")[0];
+    if (!el) {
+      return;
+    }
+    setViewBoxSize([el.clientWidth, el.clientHeight]);
+    const ro = new ResizeObserver(
+      _.debounce((entries) => {
+        for (const entry of entries) {
+          const cr = entry.contentRect;
+          setViewBoxSize([cr.width, cr.height]);
+        }
+      }, 100)
+    );
+    ro.observe(el);
+    return () => {
+      ro.unobserve(el);
+    };
+  }, [map, gridSize]);
 
   // on change tilesize, pointyTop, reset offsets
   useEffect(() => {
@@ -131,8 +139,8 @@ export const Game = () => {
       });
     });
 
-    _.range(gridSizeY).map((gridY) => {
-      _.range(gridSizeX).map((gridX) => {
+    _.range(view.height).map((gridY) => {
+      _.range(view.width).map((gridX) => {
         _.set(
           _tileData,
           `[${gridY}][${gridX}]`,

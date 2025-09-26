@@ -16,6 +16,12 @@ export const GameControls = (props) => {
   const [gridSizeX, gridSizeY] = gridSize;
   const minTileSize = 1;
   const maxTileSize = 10;
+  const view = {
+    // x: camera.x,
+    // y: camera.y,
+    width: gridSizeX,
+    height: gridSizeY,
+  };
 
   const onClickZoomIn = () => {
     setTileSize(Math.min(maxTileSize, tileSize + 1));
@@ -41,11 +47,11 @@ export const GameControls = (props) => {
   return (
     <div>
       <div className="info">
-        <Minimap {...{ map }} />
+        <Minimap {...{ map, camera, setCamera, gridSize }} />
         <div>Width: {viewBoxSizeX}px</div>
         <div>Height: {viewBoxSizeY}px</div>
-        <div>Cols: {gridSizeX}</div>
-        <div>Rows: {gridSizeY}</div>
+        <div>Cols: {view.width}</div>
+        <div>Rows: {view.height}</div>
         <div>Map Size: {map.length}</div>
         <div>
           Camera: {JSON.stringify(camera)}{" "}
