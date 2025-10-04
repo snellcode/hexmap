@@ -22,6 +22,12 @@ const minimapEffect = ({
   canvas.current.width = width;
   canvas.current.height = height;
   const imageData = ctx.createImageData(width, height);
+  const view = {
+    x: camera.x,
+    y: camera.y,
+    width: gridSizeX,
+    height: gridSizeY,
+  };
 
   // draw the minimap
   for (let y = 0; y < height; y++) {
@@ -33,17 +39,7 @@ const minimapEffect = ({
       imageData.data.set([r, g, b, 255], index);
     }
   }
-
-  const view = {
-    x: camera.x,
-    y: camera.y,
-    width: gridSizeX,
-    height: gridSizeY,
-  };
-
   ctx.putImageData(imageData, 0, 0);
-
-  // draw the viewport box
 
   // draw viewport box
   const scaleX = width / map[0].length;
@@ -51,8 +47,8 @@ const minimapEffect = ({
   ctx.strokeStyle = "red";
   ctx.lineWidth = 2;
   ctx.strokeRect(
-    view.x * scaleX,
-    view.y * scaleY,
+    view.x * scaleX - (view.width * scaleX) / 2,
+    view.y * scaleY - (view.height * scaleY) / 2,
     view.width * scaleX,
     view.height * scaleY
   );
@@ -90,8 +86,8 @@ export const Minimap = ({ map, camera, setCamera, gridSize }) => {
 
     // Update the camera/viewport center
     setCamera({
-      x: mapX - Math.floor(view.width / 2),
-      y: mapY - Math.floor(view.height / 2),
+      x: mapX,
+      y: mapY,
     });
   };
 
