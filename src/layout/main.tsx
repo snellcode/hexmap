@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import { ErrorBoundary } from "react-error-boundary";
 import _ from "lodash";
 import { LayoutError } from "./error";

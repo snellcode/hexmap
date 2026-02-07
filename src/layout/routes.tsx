@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router";
 import loadable from "@loadable/component";
 
 const RouteError = loadable(() => import("src/routes/error"));

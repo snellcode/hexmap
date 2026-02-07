@@ -109,7 +109,7 @@ const getMapHeight = ({ camera, map, gridX, gridY, gridSize }) => {
     width: gridSizeX,
     height: gridSizeY,
   };
-  console.debug("view", view);
+ // console.debug("view", view);
   const mapX = getMapX({ camera, gridX, gridSizeX });
   const mapY = getMapY({ camera, gridY, gridSizeY });
   return _.get(map, `[${mapY}][${mapX}]`);
@@ -123,7 +123,7 @@ const getHexFillMap = ({ gridSize, gridX, gridY, map, camera }) => {
     width: gridSizeX,
     height: gridSizeY,
   };
-  console.debug("view", view);
+  //console.debug("view", view);
   // const height = map[]
   // const height = _.get(map, `[${mapY}][${mapX}]`);
   const height = getMapHeight({ camera, map, gridX, gridY, gridSize });
@@ -161,7 +161,7 @@ export const getTileData = ({
     width: gridSizeX,
     height: gridSizeY,
   };
-  console.debug("view", view);
+  //console.debug("view", view);
   const mapX = getMapX({ camera, gridX, gridSizeX });
   const mapY = getMapY({ camera, gridY, gridSizeY });
   const points = getHexPoints({
@@ -185,7 +185,7 @@ export const getTileMapCoords = ({ camera, gridSize, gridX, gridY }) => {
     width: gridSizeX,
     height: gridSizeY,
   };
-  console.debug("view", view);
+  //console.debug("view", view);
   const mapX = getMapX({ camera, gridX, gridSizeX });
   const mapY = getMapY({ camera, gridY, gridSizeY });
   return [mapX, mapY];
