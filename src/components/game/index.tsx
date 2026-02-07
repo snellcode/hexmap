@@ -96,6 +96,7 @@ export const Game = () => {
       _.debounce((entries) => {
         for (const entry of entries) {
           const cr = entry.contentRect;
+          console.log("resized", cr.width, cr.height);
           setViewBoxSize([cr.width, cr.height]);
         }
       }, 100)
@@ -104,7 +105,7 @@ export const Game = () => {
     return () => {
       ro.unobserve(el);
     };
-  }, [map, gridSize]);
+  }, [map]);
 
   // on change tilesize, pointyTop, reset offsets
   useEffect(() => {
